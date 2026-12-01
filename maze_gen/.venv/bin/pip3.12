@@ -1,4 +1,4 @@
-#!/home/xxlol/personal/maze_gen/.venv/bin/python3
+#!/home/xxlol/personal/a_maze_gen/maze_gen/.venv/bin/python3
 # -*- coding: utf-8 -*-
 import re
 import sys

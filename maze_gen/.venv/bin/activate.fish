@@ -33,7 +33,7 @@ end
 # Unset irrelevant variables.
 deactivate nondestructive
 
-set -gx VIRTUAL_ENV /home/xxlol/personal/maze_gen/.venv
+set -gx VIRTUAL_ENV /home/xxlol/personal/a_maze_gen/maze_gen/.venv
 
 set -gx _OLD_VIRTUAL_PATH $PATH
 set -gx PATH "$VIRTUAL_ENV/"bin $PATH

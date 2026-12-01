@@ -48,6 +48,7 @@ class grid:
         self._canvas = canvas
         self._grid_size = grid_size
         self._cursor = [0, 0]
+        self._remover = [0, 0]
 
     def create_grid(self):
         self._cells = []
@@ -86,27 +87,62 @@ class grid:
     def set_cursor_start(self, pos: list[int, int]):
         self._cursor = pos
 
+    def set_teardown_start(self, pos: list[int, int]):
+        self._remover = pos
+
 
     def move(self, direction):
 
         index = self._cursor[0] + (self._cursor[1] * self._grid_size[1])
         if direction == "e":
+            self.teardown("e")
             self._canvas.draw_rect(self._cells[index]._pos[0], self._cells[index]._pos[1], 50, 10, Color.GREEN) # right  
             self._cursor[0] = self._cursor[0] + 1
         if direction == "s":
+            self.teardown("s")
             self._canvas.draw_rect(self._cells[index]._pos[0], self._cells[index]._pos[1], 10, 50, Color.GREEN) # down
             self._cursor[1] = self._cursor[1] + 1
         if direction == "w":
+            self.teardown("w")
             self._canvas.draw_rect(self._cells[index]._pos[0] - 50, self._cells[index]._pos[1], 50, 10, Color.GREEN) # left 
             self._cursor[0] = self._cursor[0] - 1
         if direction == "n":
+            self.teardown("n")
             self._canvas.draw_rect(self._cells[index]._pos[0], self._cells[index]._pos[1] - 50, 10, 50, Color.GREEN) # up
             self._cursor[1] = self._cursor[1] - 1
-        print("current_pos", self._cursor)
         
+    def teardown(self, direction):
+        index = self._remover[0] + (self._remover[1] * self._grid_size[1])
+        print(index)
+        if direction == "e":
+            self._remover[0] = self._remover[0] + 1
+            self._cells[index].toggle_wall("e")
+            self._cells[index].draw_cell()
+            next_index = self._remover[0] + 1 + (self._remover[1] * self._grid_size[1])
+            self._cells[next_index].toggle_wall("w")
+            self._cells[next_index].draw_cell()
+        if direction == "s":
+            self._remover[1] = self._remover[1] + 1
+            self._cells[index].toggle_wall("s")
+            self._cells[index].draw_cell()
+            next_index = self._remover[0] + (self._remover[1] * self._grid_size[1] + self._grid_size[1])
+            self._cells[next_index].toggle_wall("n")
+            self._cells[next_index].draw_cell()
+        if direction == "w":
+            self._remover[0] = self._remover[0] - 1
+            self._cells[index].toggle_wall("w")
+            self._cells[index].draw_cell()
+            next_index = self._remover[0] - 1 + (self._remover[1] * self._grid_size[1])
+            self._cells[next_index].draw_cell()
+            self._cells[next_index].toggle_wall("e")
+        if direction == "n":
+            self._remover[1] = self._remover[1] - 1
+            self._cells[index].toggle_wall("n")
+            self._cells[index].draw_cell()
+            next_index = self._remover[0] + (self._remover[1] * self._grid_size[1] - self._grid_size[1])
+            self._cells[next_index].toggle_wall("s")
+            self._cells[next_index].draw_cell()
 
-
-        pass
 
 with Mlx() as mlx:
 
@@ -119,6 +155,7 @@ with Mlx() as mlx:
 
     grid_obj = grid(img, [10,10])
     grid_obj.set_cursor_start([3, 3])
+    grid_obj.set_teardown_start([3, 3])
     grid_obj.create_grid()
     grid_obj.draw_grid()
     grid_obj.set_start_set_end([3, 3])
